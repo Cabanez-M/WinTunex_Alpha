@@ -1,52 +1,80 @@
-# WinTunex 2.0 (alpha) — Rust + egui
+# WinTunex 2.0 (alpha)
 
-© 2026 Richard Cabanêz — Todos os direitos reservados. Uso sujeito a `LICENCA.txt`.
+**WinTunex** is a native Windows 10/11 maintenance application built with Rust and egui. The project combines Rust-native pages with embedded PowerShell modules during a gradual migration to Rust.
 
-App nativo (`WinTunex.exe`, ~único arquivo) para Windows 10/11 x64. **Fase 1 híbrida**:
+© 2026 Richard Cabanêz — All rights reserved. Use is subject to `LICENCA.txt`.
 
-| Página | Implementação |
+## Project layout
+
+| Path | Purpose |
 |---|---|
-| Início (monitor CPU/RAM/discos) | Rust |
-| Analisador de espaço (scan paralelo, treemap por tipo, Lixeira em lote) | Rust |
-| Limpeza (analisa antes, simulação, logs) | Rust |
-| Ferramentas avançadas (Gaming, Ajustes, Memória, Discos/SSD, GPU, Inicialização, Histórico, Automação) | PowerShell 1.10.1 embutido, aberto sob demanda |
-| Sobre e licença | Rust + PowerShell (licença RSA) |
+| `crates/app` | Native egui application and Windows integration |
+| `crates/core` | Disk scanning, cleanup rules, storage analysis, and policy logic |
+| `ps` | Embedded PowerShell modules and tools used by advanced pages |
+| `assets` | Application icons and packaging resources |
 
-O pacote PowerShell é embutido no .exe (`ps/`) e extraído em `%LOCALAPPDATA%\WinTunex\ps-<hash>`.
-Migração para Rust é gradual: cada página migrada deixa de abrir o PowerShell.
+## Features
 
-## Gerar o .exe (GitHub Actions)
+- Real-time CPU, memory, and disk monitoring
+- Parallel storage scanning and treemap-style analysis
+- Reversible recycle-bin cleanup
+- Advanced PowerShell-backed tools for optimization and system information
+- RSA license validation in the PowerShell package
+- SHA-256 artifacts for released executables
 
-1. Crie um repositório **PRIVADO** (nunca público: o pacote `ps/` contém o produto inteiro).
-2. `git init && git add . && git commit -m "WinTunex 2.0 alpha" && git branch -M main`
-3. `git remote add origin <url-do-repo-privado> && git push -u origin main`
-4. Aba **Actions → build → Run workflow** (ou qualquer push em `main`).
-5. Ao terminar: **Artifacts → WinTunex-windows-x64** → `WinTunex.exe` + `WinTunex.exe.sha256`.
-6. Release: `git tag v2.0.0-alpha.1 && git push --tags` cria um *draft release* com o exe.
+## Build locally
 
-Build local (Windows, Rust stable + MSVC): `cargo build --release --locked -p wintunex` → `target\release\wintunex.exe`.
-Testes: `cargo test --workspace --locked`.
+Requirements: Windows 10/11 x64, Rust stable, and MSVC Build Tools.
 
-## Não colocar no repositório / no zip de clientes
+```powershell
+cargo test --workspace --locked
+cargo build --release --locked -p wintunex
+```
 
-`license-private.xml`, `WinTunex-Emissor`, `*.lic`, `entregas.csv`, `license.pub.xml` (o `.gitignore` já cobre os 3 primeiros padrões).
-Para edição corporativa/licenciada, coloque `license.pub.xml`, `license.lic` e `policy.json` **ao lado do .exe** ao distribuir; o app os copia para o pacote PowerShell extraído.
-Sem `license.pub.xml`, o build é de desenvolvimento (sem restrições) — não entregar direto a clientes.
+The executable is created at `target\release\wintunex.exe`.
 
-## Divulgação: SmartScreen / Defender
+## Releases
 
-Um .exe sem assinatura de código mostra "Windows protegeu o computador" (SmartScreen) e pode ter falso-positivo no Defender
-(manifesto `requireAdministrator` + PowerShell embutido). Mitigação real: **assinatura de código**
-(Azure Trusted Signing ou certificado OV/EV) e distribuir o hash SHA-256. Sem assinatura, instrua "Mais informações → Executar assim mesmo".
+Create an annotated-style version tag to start a release build:
 
-## Limites conhecidos (alpha)
+```powershell
+git tag v2.0.0-alpha.1
+git push origin v2.0.0-alpha.1
+```
 
-- Nunca compilado/executado em Windows pelo ambiente de desenvolvimento: o primeiro build real vem do Actions. Se falhar, envie o log.
-- UI validada em Linux (GL por software) e em testes headless; não em GPU Windows. Se o wgpu falhar em GPU antiga/Área de Trabalho Remota, reporte o modelo.
-- Sem leitura direta da MFT: o scan usa `FindFirstFileEx` paralelo. Velocidade real em NTFS é desconhecida até medir (o card de resumo mostra tempo, arquivos/s, threads e tipo de disco).
-- Validação de licença RSA ainda no PowerShell. `policy.json` (`readOnly`, `blockedTweaks`: `sa_recycle`, `cleanup`) é lido também pelo Rust.
-- Sem telemetria. Lixeira: somente "Enviar para a Lixeira" (reversível), discos fixos, recusa pontos de reparse e pastas de sistema.
+The release workflow produces `wintunex.exe` and `wintunex.exe.sha256` as draft-release assets.
 
-## Próximas fases
+## Distribution and licensing
 
-1. Licença RSA em Rust. 2. Health score + monitor completo. 3. Scanner MFT com autoverificação e fallback. 4. Gaming/Ajustes/Memória. 5. Assinatura de código.
+Do not commit private issuer material, licenses, delivery lists, or customer policy files.
+
+For licensed distributions, place `license.pub.xml`, `license.lic`, and `policy.json` beside the executable. Without `license.pub.xml`, the build is for development and has no customer restrictions.
+
+Protected files are excluded by `.gitignore`, including:
+
+- `license-private.xml`
+- `WinTunex-Emissor/`
+- `*.lic`
+- `entregas.csv`
+- `license.pub.xml`
+- `policy.json`
+
+## Security and antivirus
+
+An unsigned executable may trigger SmartScreen or Defender warnings. Microsoft-recommended mitigation is to sign the executable with Azure Trusted Signing or an OV/EV certificate, then distribute the SHA-256 checksum.
+
+## Known limitations
+
+- Windows build and GPU behavior require validation on a real Windows machine.
+- The storage scanner uses parallel `FindFirstFileEx` calls rather than direct MFT access.
+- License validation is still implemented in PowerShell during the hybrid phase.
+- No telemetry is collected.
+- The recycle-bin workflow rejects system folders and reparse points.
+
+## Roadmap
+
+1. Move license validation to Rust
+2. Expand health scoring and monitoring
+3. Add MFT scanning with fallback
+4. Complete Rust migration of advanced tools
+5. Add code signing
