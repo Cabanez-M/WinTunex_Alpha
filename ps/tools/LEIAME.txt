@@ -1,0 +1,4 @@
+﻿WinTunex (c) 2026 Richard Cabanez. Todos os direitos reservados.
+Opcional: coloque aqui o RAMMap64.exe (Sysinternals) se preferir não deixar o WinTunex baixá-lo.
+Sem ele, a opção "Usar RAMMap" baixa o arquivo oficial de live.sysinternals.com na primeira vez.
+A limpeza nativa de RAM do WinTunex não precisa do RAMMap.

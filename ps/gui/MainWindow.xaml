@@ -1,0 +1,407 @@
+﻿<!-- WinTunex © 2026 Richard Cabanêz. Todos os direitos reservados. -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinTunex" Width="1260" Height="820" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Foreground="#F8FAFC"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#000000" Offset="0"/>
+      <GradientStop Color="#000000" Offset="0.55"/>
+      <GradientStop Color="#030303" Offset="1"/>
+    </LinearGradientBrush>
+  </Window.Background>
+  <Window.Resources>
+    <SolidColorBrush x:Key="BgBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#050505"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#080808"/>
+    <SolidColorBrush x:Key="BorderBrushX" Color="#1A1A1A"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#7DD3FC"/>
+    <SolidColorBrush x:Key="Accent2Brush" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+    <SolidColorBrush x:Key="GhostBrush" Color="#0F0F0F"/>
+    <SolidColorBrush x:Key="GhostHoverBrush" Color="#181818"/>
+    <SolidColorBrush x:Key="GhostBorderBrush" Color="#262626"/>
+    <LinearGradientBrush x:Key="GradBrush" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#38BDF8" Offset="0"/>
+      <GradientStop Color="#3B82F6" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GradLineBrush" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#0038BDF8" Offset="0"/>
+      <GradientStop Color="#38BDF8" Offset="0.35"/>
+      <GradientStop Color="#3B82F6" Offset="0.75"/>
+      <GradientStop Color="#003B82F6" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="NavActiveBrush" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#0A2331" Offset="0"/>
+      <GradientStop Color="#06131B" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Botões -->
+    <Style x:Key="BtnBase" TargetType="Button">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Padding" Value="15,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.9"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.75"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="BtnPrimary" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="{StaticResource GradBrush}"/>
+      <Setter Property="Foreground" Value="#04121C"/>
+    </Style>
+    <Style x:Key="BtnGhost" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="{StaticResource GhostBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GhostBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="#E2E8F0"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{StaticResource GhostHoverBrush}"/>
+          <Setter Property="Opacity" Value="1"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="BtnDanger" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+    </Style>
+
+    <!-- Navegação lateral -->
+    <Style x:Key="NavButton" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#94A3B8"/>
+      <Setter Property="Margin" Value="10,1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid>
+              <Border x:Name="Bd" CornerRadius="8" Padding="14,9,12,9" Background="Transparent">
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Bar" Width="3" Height="18" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                      Margin="1,0,0,0" Background="{StaticResource GradBrush}" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#0B0B0B"/>
+                <Setter Property="Foreground" Value="#F8FAFC"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource NavActiveBrush}"/>
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Caixa de seleção -->
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" Background="#0A0A0A" BorderBrush="#333333" BorderThickness="1" VerticalAlignment="Center">
+                <Path x:Name="Tick" Data="M3.5,9 L7.5,13 L14.5,5" Stroke="#38BDF8" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed"/>
+              </Border>
+              <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#3A3A3A"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="#38BDF8"/>
+                <Setter TargetName="Box" Property="Background" Value="#0A2433"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Chave (liga/desliga) -->
+    <Style x:Key="SwitchCheck" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#CBD5E1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Grid Width="34" Height="18" VerticalAlignment="Center">
+                <Border x:Name="Track" CornerRadius="9" Background="#262626"/>
+                <Ellipse x:Name="Thumb" Width="12" Height="12" Margin="3,0,3,0" HorizontalAlignment="Left" Fill="#64748B"/>
+              </Grid>
+              <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="Thumb" Property="Fill" Value="#04121C"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SegButton" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#94A3B8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="6" Padding="10,5" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F8FAFC"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#0A2331"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#060606"/>
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      <Setter Property="CaretBrush" Value="White"/>
+      <Setter Property="BorderBrush" Value="#262626"/>
+      <Setter Property="Padding" Value="9,7"/>
+    </Style>
+    <Style TargetType="ProgressBar">
+      <Setter Property="Foreground" Value="{StaticResource GradBrush}"/>
+      <Setter Property="Background" Value="#141414"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <!-- Barras de rolagem finas -->
+    <Style x:Key="ScrollPageBtn" TargetType="RepeatButton">
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border x:Name="T" Background="#262626" CornerRadius="4" Margin="2"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="#3A3A3A"/></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="#38BDF8"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <ControlTemplate x:Key="VScrollTemplate" TargetType="ScrollBar">
+      <Grid Background="Transparent">
+        <Track x:Name="PART_Track" IsDirectionReversed="True">
+          <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource ScrollPageBtn}"/></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource ScrollPageBtn}"/></Track.IncreaseRepeatButton>
+        </Track>
+      </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="HScrollTemplate" TargetType="ScrollBar">
+      <Grid Background="Transparent">
+        <Track x:Name="PART_Track" IsDirectionReversed="False">
+          <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageLeftCommand" Style="{StaticResource ScrollPageBtn}"/></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageRightCommand" Style="{StaticResource ScrollPageBtn}"/></Track.IncreaseRepeatButton>
+        </Track>
+      </Grid>
+    </ControlTemplate>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="11"/>
+      <Setter Property="Template" Value="{StaticResource VScrollTemplate}"/>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="Height" Value="11"/>
+          <Setter Property="Template" Value="{StaticResource HScrollTemplate}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="248"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Barra lateral -->
+    <Border Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrushX}" BorderThickness="0,0,1,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="20,24,20,16" Orientation="Horizontal">
+          <Grid Width="40" Height="40">
+            <Path Data="M20,2 L35.5,11 L35.5,29 L20,38 L4.5,29 L4.5,11 Z" Stroke="{StaticResource GradBrush}" StrokeThickness="1.8" StrokeLineJoin="Round" Fill="#06131B"/>
+            <Path Data="M9.5,21 L15,21 L17.5,13.5 L21.5,27.5 L24.5,18 L26.5,21 L30.5,21" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.8"
+                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+          </Grid>
+          <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="WinTunex" FontSize="21" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="OTIMIZAR // PROTEGER // MONITORAR" FontSize="8.5" FontFamily="Cascadia Mono, Consolas" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+          </StackPanel>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="Sidebar" Margin="0,0,0,8"/>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Margin="16,10,16,16">
+          <Button x:Name="BtnQuickOptimize" Content="⚡  Otimizar agora" Style="{StaticResource BtnPrimary}" Padding="14,10" Margin="0,0,0,12"/>
+          <TextBlock x:Name="AdminBadge" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+          <TextBlock x:Name="BuildText" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+          <TextBlock x:Name="CopyrightText" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap" Opacity="0.8"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Conteúdo -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="5"/>
+        <RowDefinition Height="200" MinHeight="90"/>
+      </Grid.RowDefinitions>
+
+      <!-- brilho estático de fundo (sem animação; desligado em GPUs sem aceleração) -->
+      <Border x:Name="GlowLayer" Grid.RowSpan="4" IsHitTestVisible="False">
+        <Border.Background>
+          <RadialGradientBrush Center="0.95,0" GradientOrigin="0.95,0" RadiusX="0.75" RadiusY="0.6">
+            <GradientStop Color="#1438BDF8" Offset="0"/>
+            <GradientStop Color="#083B82F6" Offset="0.55"/>
+            <GradientStop Color="#003B82F6" Offset="1"/>
+          </RadialGradientBrush>
+        </Border.Background>
+      </Border>
+
+      <Grid Grid.Row="0" Margin="30,22,30,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="PageTitle" FontSize="24" FontWeight="Bold" Foreground="White"/>
+          <TextBlock x:Name="PageSubtitle" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Border Grid.Column="1" Background="#0A0A0A" BorderBrush="{StaticResource BorderBrushX}" BorderThickness="1" CornerRadius="10" Padding="14,8" VerticalAlignment="Top" Margin="16,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <Border Background="#050505" BorderBrush="{StaticResource BorderBrushX}" BorderThickness="1" CornerRadius="8" Padding="2" Margin="0,0,18,0" VerticalAlignment="Center"
+                    ToolTip="Visual: Futurístico (brilhos e animações curtas) ou Clean (sem brilhos, mais leve).">
+              <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="ThemeFuturist" GroupName="theme" Style="{StaticResource SegButton}" Content="FUTURÍSTICO"/>
+                <RadioButton x:Name="ThemeClean" GroupName="theme" Style="{StaticResource SegButton}" Content="CLEAN"/>
+              </StackPanel>
+            </Border>
+            <CheckBox x:Name="AnimToggle" Style="{StaticResource SwitchCheck}" Content="Animações" Margin="0,0,18,0"
+                      ToolTip="Animações curtas de entrada (rodam uma vez, na GPU). Desligadas automaticamente quando o Windows ou a placa de vídeo não as suportam."/>
+            <CheckBox x:Name="DryRunToggle" Style="{StaticResource SwitchCheck}" Content="Modo simulação"
+                      ToolTip="Com a simulação ligada, nenhum ajuste é gravado: os comandos só são mostrados no registro de execução."/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <ContentControl x:Name="PageHost" Grid.Row="1"/>
+      <!-- Marca d'água estática (sem animação, sem custo): autoria do WinTunex -->
+      <TextBlock x:Name="Watermark" Grid.Row="1" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,34,10" FontSize="13" FontWeight="SemiBold" Foreground="White" Opacity="0.16"/>
+
+      <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#141414"/>
+
+      <Grid Grid.Row="3" Background="#030303">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="18,9,18,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+            <TextBlock Text="Registro de execução" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+          </StackPanel>
+          <ProgressBar x:Name="ProgressBar" Grid.Column="1" Height="4" Margin="16,0" Minimum="0" Maximum="100" VerticalAlignment="Center"/>
+          <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <TextBlock x:Name="StatusText" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0" Text="Pronto"/>
+            <Button x:Name="BtnCancel" Content="Cancelar" Style="{StaticResource BtnDanger}" Padding="11,4" Margin="0,0,6,0" IsEnabled="False"/>
+            <Button x:Name="BtnCopyLog" Content="Copiar" Style="{StaticResource BtnGhost}" Padding="11,4" Margin="0,0,6,0"/>
+            <Button x:Name="BtnClearLog" Content="Limpar" Style="{StaticResource BtnGhost}" Padding="11,4"/>
+          </StackPanel>
+        </Grid>
+        <RichTextBox x:Name="LogBox" Grid.Row="1" Background="Transparent" Foreground="#CBD5E1" BorderThickness="0" IsReadOnly="True"
+                     FontFamily="Cascadia Mono, Consolas" FontSize="12" Padding="14,0,14,8" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+          <RichTextBox.Resources>
+            <Style TargetType="Paragraph"><Setter Property="Margin" Value="0"/></Style>
+          </RichTextBox.Resources>
+        </RichTextBox>
+      </Grid>
+    </Grid>
+
+    <!-- linha neon no topo -->
+    <Border x:Name="NeonLine" Grid.ColumnSpan="2" Height="2" VerticalAlignment="Top" Background="{StaticResource GradLineBrush}" IsHitTestVisible="False"/>
+
+    <!-- Aviso rápido (toast) -->
+    <Border x:Name="Toast" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,78,30,0" Padding="16,10" CornerRadius="9"
+            Background="#0B0B0B" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" Visibility="Collapsed" IsHitTestVisible="False" MaxWidth="460">
+      <TextBlock x:Name="ToastText" Foreground="#F8FAFC" FontFamily="Cascadia Mono, Consolas" FontSize="12" TextWrapping="Wrap"/>
+    </Border>
+  </Grid>
+</Window>
