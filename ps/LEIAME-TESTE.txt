@@ -1,0 +1,76 @@
+﻿WinTunex 1.10 - GUIA PARA TESTADORES
+WinTunex (c) 2026 Richard Cabanez. Todos os direitos reservados. Uso conforme LICENCA.txt.
+Esta copia e identificada (ID em Sobre e licenca) e tem prazo de avaliacao. Nao redistribua.
+
+O que e: programa de otimizacao e manutencao para Windows 10/11, com desfazer total.
+Este e um teste: ele AINDA nao foi assinado digitalmente nem tem anos de uso. Use por sua conta e risco e siga os passos abaixo.
+
+ANTES DE COMECAR
+1. Extraia a pasta INTEIRA do .zip (nao rode de dentro do zip). Ex.: C:\WinTunex
+2. Windows SmartScreen / antivirus: como o programa e novo e sem assinatura, o Windows pode mostrar "Windows protegeu seu PC".
+   Clique em "Mais informacoes" > "Executar assim mesmo". Alguns antivirus alertam por heuristica em scripts que mexem no sistema;
+   se bloquear, e falso positivo do tipo "script de otimizacao". O codigo e todo texto (.ps1) e pode ser lido.
+3. Abra WinTunex-Diagnostico.cmd primeiro. Ele testa o PC com a tela visivel. Tudo [ OK ]? Entao abra WinTunex.cmd.
+   Se algo der [FALHA], tire foto/print da tela e envie.
+
+COMO TESTAR COM SEGURANCA
+1. Ligue "Modo simulacao" (canto superior direito) e rode as acoes: o programa so mostra o que faria.
+2. Desligue a simulacao e teste um item por vez. Tudo o que o WinTunex muda fica em "Historico e desfazer" e pode ser desfeito
+   (ou use "Desfazer tudo").
+3. Crie um ponto de restauracao do Windows antes (pagina Historico), se a Protecao do Sistema estiver ligada.
+
+O QUE ESPERAR
+- Limpar RAM (igual ao RAMMap): o Windows grava a lista modificada em disco e os programas podem ficar 1 a 3 segundos mais lentos logo depois.
+  E o mesmo comportamento do RAMMap. Nao use varias vezes seguidas: nao ajuda e so gera escrita no SSD.
+- Discos e SSD: no SSD o WinTunex envia TRIM (nao desfragmenta, de proposito). No HDD faz a desfragmentacao (pode demorar).
+- Saude do disco: a pagina "Discos e SSD" le temperatura, desgaste e erros que o disco informa ao Windows e da um veredito
+  (Saudavel / Atencao / Critico). Se der "Critico", faca backup ANTES de tudo. Disco em caixa USB pode nao informar SMART.
+- Teste de velocidade: grava e apaga um arquivo temporario (1 GB no SSD) no proprio disco; leva cerca de 30 s. Nao rode jogando.
+- Reparar: usa o chkdsk do Windows. Em C: (disco do Windows) a correcao completa so acontece na reinicializacao; deixe terminar,
+  pode demorar. O reparo NAO recupera desgaste de SSD nem setores fisicos ruins: so a troca do disco resolve isso.
+- GPU: o WinTunex reconhece NVIDIA (RTX 20/30/40/50, GTX 10/16), AMD (RX 5000/6000/7000/9000, Polaris/Vega) e Intel Arc. Ele NAO mexe
+  em clock, tensao ou ventoinha; isso fica no driver.
+
+ENVIAR RETORNO
+Na pagina "GPU e jogos" clique em "Pacote de suporte (.zip)" (ou rode WinTunex-Console.cmd -Action Support).
+Ele cria um .zip em %LOCALAPPDATA%\WinTunex\reports com informacoes do sistema, GPU, discos, historico e logs, ocultando o nome de usuario
+e do computador. Envie esse arquivo e descreva o que aconteceu.
+
+COMO REMOVER
+Pagina Historico > "Desfazer tudo". Depois apague a pasta do WinTunex e a pasta %LOCALAPPDATA%\WinTunex.
+Se ativou a manutencao agendada ou o monitor na bandeja, desative-os na pagina Automacao antes.
+
+NOVO NA 1.10 - ANALISADOR DE ESPACO MAIS RAPIDO
+  1) Na pagina "Analisador de espaco" use os atalhos (Meu usuario, Downloads...) para algo rapido, ou clique na unidade inteira.
+  2) O mapa agora mostra pastas dentro de pastas, com cores por tipo de arquivo. Clique para entrar.
+  3) Marque varios itens nas caixas e use "Enviar selecionados para a Lixeira" (teste primeiro com "Modo simulacao").
+  4) Anote e envie: o tempo da leitura, os arquivos por segundo e o texto "leitura nativa validada" (ou nao) do resumo, com o tipo de disco (SSD/HDD) e o tamanho aproximado usado.
+
+NOVO NA 1.9 - ANALISADOR DE ESPACO
+  1) Pagina "Analisador de espaco": clique na unidade (ex.: C:) e espere. So le; nao altera nada.
+  2) Clique nos blocos para entrar nas pastas. Etiquetas: verde = limpeza segura, amarelo = revise voce mesmo, cinza = nao mexer.
+  3) "Lixeira" envia para a Lixeira do Windows (da para restaurar). Teste primeiro com "Modo simulacao".
+  4) Envie um print se algum tamanho parecer errado (lembre: WinSxS aparece maior que o real e o Explorer pode mostrar "tamanho em disco" diferente).
+
+NOVO NA 1.8 - NOTA DE SAUDE
+  1) Em "Inicio", veja o cartao "Por que esta nota": cada ponto descontado vem de uma medicao do seu PC.
+  2) Rode "Otimizar agora" e compare. Se a nota nao mudar, o Inicio explica o que ainda desconta (ex.: reiniciar o PC).
+  3) A nota mede saude/manutencao, nao FPS. Envie um print do "Por que esta nota" se algo parecer errado ou igual em PCs diferentes.
+
+NOVO NA 1.7 - VISUAL AMOLED
+  1) No cabecalho, alterne FUTURISTICO / CLEAN. Se algo ficar estranho (cores, cortes, lentidao), envie um print e diga qual tema.
+  2) Pagina "Gaming Runtime": escolha o modo de FPS e o CPU Level 1, depois APLICAR (use "Modo simulacao" primeiro). "Desfazer" volta tudo.
+  3) FPS/1% low/frametime aparecem como "-": para medir use CapFrameX/PresentMon.
+
+NOVO NA 1.6 - GAMING RUNTIME (pagina "Gaming Runtime")
+  1) Clique em "Verificar prontidao" e envie a tela se algo parecer errado.
+  2) Teste com "Modo simulacao" ligado primeiro; depois "Preparar para jogar".
+  3) VBS/HVCI e exclusoes do Defender sao opcionais e reduzem seguranca: so teste em PC que voce possa reiniciar e desfazer.
+  4) Atalhos "Steam (leve)" / "Discord (leve)" aparecem na Area de Trabalho; para desfazer, "Remover atalhos".
+  5) Para avaliar FPS use CapFrameX (>= 180 s, 1% e 0,1% low) antes e depois.
+
+NOVO NA 1.5 - MAPA DE SETORES (pagina Discos e SSD > "Mapa de setores")
+- Escolha RAPIDA (poucos minutos) ou COMPLETA (le o disco todo). So le; nao altera nada. Veja os quadrados ficarem verdes (bom), amarelos (lento), laranja (muito lento) ou vermelhos (nao leu).
+- Se aparecerem quadrados que nao sao verdes, use "Reparar pelo mapa" (com "Modo simulacao" ligado primeiro para ver os arquivos que seriam reescritos). Depois rode o mapa de novo.
+- Teste em Windows 10 e 11 com SSD e com HD, e me diga: o mapa abriu? quanto tempo levou? quantos quadrados lentos? o reparo melhorou? (envie o pacote de suporte).
+- Faca backup antes de reparar: o reparo grava no disco.
