@@ -35,14 +35,15 @@ The executable is created at `target\release\wintunex.exe`.
 
 ## Releases
 
-Create an annotated-style version tag to start a release build:
+Tag a tested build and attach the executable and its SHA-256 checksum to a GitHub release:
 
 ```powershell
 git tag v2.0.0-alpha.1
 git push origin v2.0.0-alpha.1
+Get-FileHash target\release\wintunex.exe -Algorithm SHA256
 ```
 
-The release workflow produces `wintunex.exe` and `wintunex.exe.sha256` as draft-release assets.
+Use the checksum output when publishing the distribution and keep private-license files out of the release package.
 
 ## Distribution and licensing
 
