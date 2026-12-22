@@ -1,81 +1,118 @@
-# WinTunex 2.0 (alpha)
+# WinTunex 2.0 Alpha
 
-**WinTunex** is a native Windows 10/11 maintenance application built with Rust and egui. The project combines Rust-native pages with embedded PowerShell modules during a gradual migration to Rust.
+> Aplicativo nativo para Windows 10/11 com monitoramento, análise de armazenamento e ferramentas de manutenção.
 
-© 2026 Richard Cabanêz — All rights reserved. Use is subject to `LICENCA.txt`.
+![Status](https://img.shields.io/badge/status-alpha-orange)
+![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%2F11-blue)
+![Rust](https://img.shields.io/badge/Rust-2021-orange)
+![Licença](https://img.shields.io/badge/uso-reservado-red)
 
-## Project layout
+## Visão geral
 
-| Path | Purpose |
+O WinTunex combina uma interface moderna em Rust com módulos PowerShell embutidos durante a migração gradual do aplicativo para uma arquitetura totalmente nativa.
+
+O projeto foi criado para reunir diagnóstico e manutenção em uma única aplicação:
+
+- Monitoramento de CPU, memória e discos
+- Análise paralela de armazenamento
+- Mapas de espaço por tipo de arquivo
+- Limpeza segura com confirmação e logs
+- Ferramentas avançadas de sistema
+- Histórico de atividades e automação
+- Licenciamento corporativo para distribuições controladas
+
+## Tecnologias
+
+| Área | Tecnologia |
 |---|---|
-| `crates/app` | Native egui application and Windows integration |
-| `crates/core` | Disk scanning, cleanup rules, storage analysis, and policy logic |
-| `ps` | Embedded PowerShell modules and tools used by advanced pages |
-| `assets` | Application icons and packaging resources |
+| Interface | Rust, egui / eframe |
+| Núcleo | Rust, Rayon, Sysinfo |
+| Plataforma | Windows APIs / Win32 |
+| Ferramentas avançadas | PowerShell |
+| Empacotamento | GitHub Actions |
 
-## Features
+## Estrutura
 
-- Real-time CPU, memory, and disk monitoring
-- Parallel storage scanning and treemap-style analysis
-- Reversible recycle-bin cleanup
-- Advanced PowerShell-backed tools for optimization and system information
-- RSA license validation in the PowerShell package
-- SHA-256 artifacts for released executables
+```text
+crates/
+├── app/    Interface, integração com Windows e carregamento do PowerShell
+└── core/   Scanner, limpeza, políticas, análise e monitoramento
 
-## Build locally
+ps/         Scripts, módulos e ferramentas PowerShell embutidos
+assets/     Ícones e recursos visuais
+```
 
-Requirements: Windows 10/11 x64, Rust stable, and MSVC Build Tools.
+## Principais recursos
+
+- Monitor de recursos em tempo real
+- Scanner paralelo de diretórios e discos
+- Relatório de espaço por categoria de arquivo
+- Limpeza da Lixeira em lote e de forma reversível
+- Proteções contra reparse points e diretórios críticos
+- Ferramentas de Gaming, ajustes, memória, discos, GPU e inicialização
+- Pacote PowerShell extraído localmente com controle de versão
+
+## Início rápido
+
+### Pré-requisitos
+
+- Windows 10/11 x64
+- Rust stable
+- MSVC Build Tools
+
+### Compilar
 
 ```powershell
 cargo test --workspace --locked
 cargo build --release --locked -p wintunex
 ```
 
-The executable is created at `target\release\wintunex.exe`.
+O executável será gerado em:
 
-## Releases
+```text
+target\release\wintunex.exe
+```
 
-Tag a tested build and attach the executable and its SHA-256 checksum to a GitHub release:
+## Distribuição
+
+Antes de distribuir uma versão:
+
+1. Gere o executável em modo release.
+2. Calcule o checksum SHA-256.
+3. Assine o executável, quando disponível.
+4. Mantenha licenças privadas fora do repositório.
+5. Informe ao usuário que o SmartScreen pode exigir confirmação em binários sem assinatura.
+
+Exemplo:
 
 ```powershell
-git tag v2.0.0-alpha.1
-git push origin v2.0.0-alpha.1
 Get-FileHash target\release\wintunex.exe -Algorithm SHA256
 ```
 
-Use the checksum output when publishing the distribution and keep private-license files out of the release package.
+Arquivos privados não devem ser versionados: `license-private.xml`, `WinTunex-Emissor/`, `*.lic`, `entregas.csv`, `license.pub.xml` e `policy.json`.
 
-## Distribution and licensing
+## Status atual
 
-Do not commit private issuer material, licenses, delivery lists, or customer policy files.
+O projeto está em fase alpha. Algumas funcionalidades continuam implementadas em PowerShell enquanto migram para o núcleo Rust.
 
-For licensed distributions, place `license.pub.xml`, `license.lic`, and `policy.json` beside the executable. Without `license.pub.xml`, the build is for development and has no customer restrictions.
+### Limitações conhecidas
 
-Protected files are excluded by `.gitignore`, including:
+- O build completo precisa ser validado em Windows real
+- A análise não usa leitura direta da MFT
+- A validação de licença ainda passa pelo PowerShell
+- Executáveis sem assinatura podem gerar alertas no Windows
+- Ainda não há telemetria
 
-- `license-private.xml`
-- `WinTunex-Emissor/`
-- `*.lic`
-- `entregas.csv`
-- `license.pub.xml`
-- `policy.json`
+## Próximos passos
 
-## Security and antivirus
+- Migrar a licença RSA para Rust
+- Ampliar o health score e o monitoramento
+- Implementar scanner MFT com fallback
+- Migrar as ferramentas avançadas para Rust
+- Adicionar assinatura de código oficial
 
-An unsigned executable may trigger SmartScreen or Defender warnings. Microsoft-recommended mitigation is to sign the executable with Azure Trusted Signing or an OV/EV certificate, then distribute the SHA-256 checksum.
+## Licença
 
-## Known limitations
+© 2026 Richard Cabanêz. Todos os direitos reservados.
 
-- Windows build and GPU behavior require validation on a real Windows machine.
-- The storage scanner uses parallel `FindFirstFileEx` calls rather than direct MFT access.
-- License validation is still implemented in PowerShell during the hybrid phase.
-- No telemetry is collected.
-- The recycle-bin workflow rejects system folders and reparse points.
-
-## Roadmap
-
-1. Move license validation to Rust
-2. Expand health scoring and monitoring
-3. Add MFT scanning with fallback
-4. Complete Rust migration of advanced tools
-5. Add code signing
+O uso do código e dos binários está sujeito aos termos de `LICENCA.txt` e `LICENSE`.
