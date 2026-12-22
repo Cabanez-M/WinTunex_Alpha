@@ -1,0 +1,12 @@
+target/
+*.pdb
+*.lic
+license-private.xml
+license.lic
+license.pub.xml
+WinTunex-Emissor/
+entregas.csv
+policy.json
+**/*.rs.bk
+.DS_Store
+Thumbs.db
